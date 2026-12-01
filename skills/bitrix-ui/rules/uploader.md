@@ -12,6 +12,7 @@
 | ui.uploader.vue | Интеграция Vue, база VueUploaderWidget |
 
 ```js
+import { UploaderEvent } from 'ui.uploader.core';
 import { TileWidget } from 'ui.uploader.tile-widget';
 
 const widget = new TileWidget({
@@ -23,7 +24,7 @@ const widget = new TileWidget({
     multiple: true,
     maxFileSize: 10 * 1024 * 1024, // только интерфейс; сервер проверяет getConfiguration()
     acceptedFileTypes: ['.pdf', '.docx'],
-    events: { [UploaderEvent.FILE_UPLOAD_COMPLETE]: (event) => {} }, // импорт UploaderEvent из ui.uploader.core
+    events: { [UploaderEvent.FILE_UPLOAD_COMPLETE]: (event) => {} },
 });
 widget.renderTo(node);
 const uploader = widget.getUploader(); // базовый Uploader: getFiles(), removeFiles(), destroy()
@@ -35,6 +36,8 @@ const uploader = widget.getUploader(); // базовый Uploader: getFiles(), r
 - Скрытый input нового файла появляется после загрузки: блокируй отправку формы до её завершения.
 - Скрытые поля содержат новые токены и ID b_file сохраняемых старых файлов. При сохранении закрепляй токены, проверяй ID (`bitrix-files`).
 - Параллельная загрузка и загрузка по подписанным URL (ParallelUploadController, PresignedUploadController) — **Since ui 26.600**, по умолчанию выключены (`bitrix-settings`).
+
+**Since ui 26.775** передай `fieldLabel` во втором аргументе конструктора `TileWidget`, например `{ fieldLabel: 'Фотографии' }`. Используй видимую подпись поля без отметки обязательности. При пустом значении виджет использует общую подпись. Группу синхронных добавлений или удалений можно обернуть в `widget.runQuietly(() => { … })` и объявить итог через `LiveAnnouncer`. Объявления после завершения callback и ошибки загрузки остаются слышимыми. На старом виджете оставь штатные объявления и видимые подписи полей.
 
 ## Старые загрузчики main, совместимость
 

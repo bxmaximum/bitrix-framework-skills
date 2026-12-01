@@ -29,6 +29,7 @@ new Menu({
 - **Since main 26.800** обработчики PopupManager приватные (#private): не вызывай handlePopupShow/Close/Destroy, не читай _popups/_currentPopup (TypeError / устаревший API).
 - Для совместимости: BX.PopupWindow, BX.PopupMenuWindow, BX.PopupWindowButton*; новый код — Popup, Menu, Button из ui.buttons.
 - focusTrap: true удерживает Tab внутри окна (**Since main 26.600\***; раньше FocusTrap из ui.a11y, `rules/icons-typography-a11y.md`).
+- **Since main 26.900** открытое окно с `blockBackgroundEsc: true` (по умолчанию) отмечает Esc занятым. Обработчик фоновой страницы проверяет `PopupManager.isAnyPopupBlockingBackgroundEscShown()`. Если подсказка не должна занимать Esc, передай `blockBackgroundEsc: false`. На старой версии раздели обработчики по области фокуса.
 
 ## main.sidepanel (слайдер)
 
@@ -41,7 +42,7 @@ BX.SidePanel.Instance.open('/local/orders/edit.php?id=42', {
 });
 
 // внутри страницы слайдера после сохранения:
-BX.SidePanel.Instance.postMessage(window, 'vendor:order-saved', { id: 42 });
+BX.SidePanel.Instance.postMessageTop(window, 'vendor:order-saved', { id: 42 });
 BX.SidePanel.Instance.getSliderByWindow(window)?.close();
 
 // страница, открывшая слайдер:
@@ -54,6 +55,7 @@ BX.Event.EventEmitter.subscribe('SidePanel.Slider:onMessage', (event) => {
 ```
 
 - События: onOpen, onLoad, onClose (denyAction() отменяет), onCloseComplete, onDestroy, onMessage.
+- `postMessage()` отправляет событие в предыдущий слайдер либо на основную страницу. `postMessageTop()` всегда адресует основной странице, если источник найден среди слайдеров. `postMessageAll()` доставляет всем получателям, поэтому на основной странице проверь, что у сообщения `getSlider() === null`.
 - Автоматическое открытие ссылок: `BX.SidePanel.Instance.bindAnchors({ rules: [{ condition: ['/local/orders/\\d+/'], options: { width: 900 } }] })`.
 - URL слайдера — обычная страница, доступная напрямую: проверяй авторизацию и права на ней.
 - cacheable: true по умолчанию сохраняет iframe после закрытия; у формы правки ставь false.

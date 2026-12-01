@@ -5,7 +5,7 @@ description: 'Используй для CLI Битрикса bitrix.php: ген�
 
 # Консоль Битрикса (`bitrix.php`)
 
-Baseline: main 23.0+ · Verified: main 26.1000.0
+Baseline: main 23.0+ · Verified: main 26.1100.0
 
 Перед PHP-кодом прочитай `bitrix-framework`, если ещё не читал его в этой задаче.
 В таблице выбери только нужный `rules/*.md`; пути относительны каталогу скилла.
@@ -24,7 +24,7 @@ php bitrix/bitrix.php make:service Post -m vendor.blog -n   # -n: без воп�
 
 ## Обязательные правила
 
-- Нужен Symfony Console из Composer: `composer.json` с `symfony/console` и `composer.config_path` в `.settings.php` (`bitrix-settings`); иначе `bitrix.php` выводит "Symfony Console is not installed".
+- Нужен Symfony Console из Composer: `composer.json` с `symfony/console` и `composer.config_path` в `.settings.php` (`bitrix-settings`). При отсутствии библиотеки `bitrix.php` печатает `Symfony Console is not installed` и может закончить работу с кодом `0`. Перед настройкой cron проверь фактический вывод `list`.
 - `DOCUMENT_ROOT` определяется из `getcwd()` и пути скрипта: запускай из корня сайта или `bitrix/`, а не `php /abs/path/bitrix.php` из другого каталога.
 - Команды берутся только из `.settings.php` установленных модулей → `console.commands`; глобальный `/local/.settings.php` их не регистрирует.
 - **Since main 26.900** команды создаются через `ServiceLocator::getInstance()->get($commandClass)`: доступен DI конструктора. На старом ядре используется `new $commandClass()`; получай сервис в `execute()` (`bitrix-framework`).

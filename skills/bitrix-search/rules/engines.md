@@ -12,6 +12,8 @@
 | `sphinx` | `CSearchSphinx` | SphinxQL; `sphinx_connection` (`127.0.0.1:9306`), `sphinx_index_name`. Sphinx 3.x — **Since search 25.200** |
 | `opensearch` | `CSearchOpenSearch` | `opensearch_connection`, `opensearch_user`, `opensearch_index`; пароль в `CPasswordStorage` (`search@opensearch_password`); индекс на сайт |
 
+**Since search 26.0** поддерживается OpenSearch 3.x. Перед переходом проверь создание шаблонов и индекса, запись, поиск и удаление на тестовом индексе. На более раннем `search` оставь совместимую версию сервиса до обновления модуля.
+
 - Движка Elasticsearch в ядре нет.
 - **Since search 26.100** `getInstance()` создаёт объект без подключения; ConnectionException может возникнуть при первом запросе. Адрес и индекс задаются в конструкторе движка, connect($ignoreErrors = false) принимает только режим ошибки. На старом модуле проверяй прежнюю сигнатуру connect(). Индексацию защищай на уровне сервиса, сбой поиска не должен отменять запись сущности.
 - Смена движка требует полного переиндекса (`rules/reindex.md`).

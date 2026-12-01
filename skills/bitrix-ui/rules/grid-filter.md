@@ -48,6 +48,7 @@ $APPLICATION->IncludeComponent('bitrix:main.ui.grid', '', [
 - Диапазоны возвращаются с суффиксами _from, _to, _datesel, _numsel. `getSearchString()` возвращает текст строки поиска.
 - Наборы: `'FILTER_PRESETS' => ['my' => ['name' => 'Мои', 'fields' => [...], 'default' => true]]`.
 - JS для списка без связанного грида: `BX.addCustomEvent('BX.Main.Filter:apply', (filterId, data, filter) => …)`; `BX.Main.filterManager.getById(id).getApi().setFields({...})`, затем `apply()`.
+- `setFields()` меняет значения формы. Вызови `apply()`, чтобы они попали в запрос. Для существующего пресета передай `{ preset_id: id }` в `setFilter()`. Код после применения фильтра привязывай к `BX.Main.Filter:apply`.
 
 ## Групповые действия
 
@@ -62,6 +63,7 @@ $groupParams = [ // добавить к параметрам main.ui.grid
 ```
 
 - `getRemoveButton()` отправляет POST страницы с action_button_<GRID_ID>=delete, ID[] и sessid. Обработай до вывода с `check_bitrix_sessid()` и проверкой прав каждой строки.
+- Для редактирования задай колонке `editable`, включи `SHOW_ROW_CHECKBOXES` и `SHOW_ACTION_PANEL`, добавь `getEditButton()`. На сохранении приходит POST с `action_button_<GRID_ID>=edit` и `FIELDS[<id строки>][<id колонки>]`. В `FIELDS` есть и неизменённые значения. Сверь ID грида, сессию, права на каждую строку и разрешённые поля перед записью. `editable` и `editableColumns` управляют интерфейсом.
 - JS: `BX.Main.gridManager.reload(gridId)`; `BX.Main.gridManager.getInstanceById(gridId).getRows().getSelectedIds()`.
 - Плавающая панель своих списков: `ui.action-panel` → ActionPanel (**Since ui 26.675**; глобальный BX.UI.AirActionPanel, поскольку ui.actionpanel занимает BX.UI.ActionPanel):
 

@@ -60,6 +60,15 @@ if ($blockId === false) {
 - `class.php` и `callbacks` манифеста работают только у файловых блоков. Репозиторные (REST, импорт) содержат только данные: `rules/rest-security.md`.
 - После поставки вызывай `Block::clearRepositoryCache()`.
 
+### Рендер собственных блоков (**Since landing 26.1800**)
+
+`Block::view()` передаёт `block.php` в `Bitrix\Landing\Block\ContentRenderer`. В содержимом блока допустимы HTML, проверка пролога и `$APPLICATION->IncludeComponent()` с именем из `AllowedComponents`. Параметры передавай литералами или через выражение `={$classBlock->get("KEY")}`.
+
+- Условия и подготовку данных вынеси в `class.php`. Для вызова компонента свяжи публичные методы класса с `showIf`, `editStub` или `returnTo` в `extra` соответствующего узла `type: component`. Для диапазона разметки используй `envelopes` в манифесте и парные маркеры `<!--#env:NAME-->` / `<!--/#env:NAME-->`.
+- Проверь существующие блоки после миграции: рендерер пропускает блок вне грамматики на публичной странице и показывает сообщение в редакторе. Собственный компонент вне `AllowedComponents` подключай на классической странице (`bitrix-components`). Сохраняй HTML и допустимую грамматику даже при обратной совместимости со старой версией Landing.
+
+[Разбор landing 26.1800](https://bxmax.ru/bitrix-updates/landing/landing-26-1800-0)
+
 ## URL в содержимом (**Since landing 26.1000**)
 
 При сохранении `Node\Link` href, `data-pseudo-url` и атрибуты манифеста `'type' => 'url'` становятся `''`, если схема запрещена. Разрешены `http`, `https`, `mailto`, `tel`, `sms`, `skype`, относительные пути и маркеры `page:`, `block:`, `form:`, `product:`, `user:`. `file:` / `help:` — только `file:#…`/`help:#…`. Свои схемы приложений и глубокие ссылки теряются.

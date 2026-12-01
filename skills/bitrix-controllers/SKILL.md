@@ -1,11 +1,11 @@
 ---
 name: bitrix-controllers
-description: 'Используй для AJAX-действий и контроллеров маршрутов Битрикса: Engine\Controller, параметры, фильтры, #[ActionAccess] и ответы. Вызовы BX.ajax.runAction и диагностика ошибок.'
+description: 'AJAX-действия и контроллеры маршрутов Битрикса: Engine\Controller, параметры, фильтры, CacheResponse и #[ActionAccess]. Используй для BX.ajax.runAction и диагностики ошибок.'
 ---
 
 # Контроллеры Битрикса
 
-Baseline: main 23.0+ · Verified: main 26.1000.0
+Baseline: main 23.0+ · Verified: main 26.1100.0
 
 Перед PHP-кодом прочитай `bitrix-framework`, если ещё не читал его в этой задаче.
 В таблице выбери только нужный `rules/*.md`; пути относительны каталогу скилла.
@@ -13,7 +13,8 @@ Baseline: main 23.0+ · Verified: main 26.1000.0
 | Задача | Читать |
 | --- | --- |
 | Файлы, имена действий, минимальный контроллер, параметры DI, PageNavigation | `rules/basics.md` |
-| Стандартные фильтры, атрибуты, `configureActions()`, `#[ActionAccess]`, свой фильтр | `rules/filters.md` |
+| Стандартные и общие наборы фильтров, атрибуты, `configureActions()`, `#[ActionAccess]`, свой фильтр | `rules/filters.md` |
+| `CacheResponse`, ключ по запросу и пользователю, проверка прав, сброс | `rules/cache-response.md` |
 | Ошибки, JSON-обёртка, классы ответов, `renderView()`, подпись экспорта, REST v3 | `rules/errors-response.md` |
 
 ## Обязательные правила

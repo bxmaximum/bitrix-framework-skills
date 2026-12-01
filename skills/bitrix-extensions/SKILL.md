@@ -5,7 +5,7 @@ description: 'JS/CSS-расширения Битрикс в /local и модул
 
 # JS/CSS-расширения Битрикс
 
-Baseline: main 23.0+ · Verified: main 26.1000.0, ui 26.700.0
+Baseline: main 23.0+ · Verified: main 26.1100.0, ui 26.794.0
 
 Перед PHP-кодом прочитай `bitrix-framework`, если ещё не читал его в этой задаче.
 
@@ -13,7 +13,7 @@ Baseline: main 23.0+ · Verified: main 26.1000.0, ui 26.700.0
 
 | Задача | Читать |
 | --- | --- |
-| Каталог по ID, config.php, сборка, зависимости, фразы, загрузка | `rules/structure.md` |
+| Каталог по ID, config.php, сборка, зависимости, фразы, `Runtime.loadExtension()` и ресурсы AJAX-фрагмента | `rules/structure.md` |
 | JS-запросы к Engine, HttpClient, Promise и ResizeObserver | `rules/http-client.md` |
 
 Открой только нужный файл правил. Ресурсы подключай по ID; изменения исходников поставляй вместе с пересобранным dist/.

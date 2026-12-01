@@ -15,6 +15,8 @@ return $response;
 
 Также доступны `getStatus()`, `setHeaders(HttpHeaders)`, `getHeaders()`, `addCookie(Cookie $c, $replace = true, $checkExpires = true)`, `setLastModified(DateTime)`, `flush()`, `send()`. В компоненте/странице, где ответ не возвращается, используй `Context::getCurrent()->getResponse()`.
 
+Для `If-None-Match` и `304` читай [условный GET](conditional-get.md).
+
 ## `Bitrix\Main\Engine\Response\*`
 
 | Задача | Класс |

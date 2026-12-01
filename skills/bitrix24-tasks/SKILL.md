@@ -5,7 +5,7 @@ description: 'Задачи в PHP коробки Битрикс24: V2-коман
 
 # Задачи Битрикс24: серверный PHP
 
-Scope: Bitrix24 on-premise · Verified: tasks 26.800.0, main 26.1000.0
+Scope: Bitrix24 on-premise · Verified: tasks 26.1300.0, main 26.1100.0
 
 Перед PHP-кодом один раз прочитай `bitrix-framework`.
 
@@ -14,7 +14,7 @@ Scope: Bitrix24 on-premise · Verified: tasks 26.800.0, main 26.1000.0
 | Выбор API, создание, изменение, завершение, удаление и ошибки | `rules/writing.md` |
 | Одна задача/список: фильтры, порядок, страницы и даты | `rules/reading.md` |
 | Участники, сроки/часовые пояса, чек-листы, теги, проекты, шаблоны, комментарии | `rules/details.md` |
-| Контракты БП/REST: статус, длительность, инициатор шаблона | `rules/integrations.md` |
+| Контракты БП/REST: статус, длительность, Scrum, зависимости и шаблоны | `rules/integrations.md` |
 | Проверки доступа, события/аргументы, соответствие REST | `rules/access-events.md` |
 
 ## Общие правила
@@ -23,5 +23,5 @@ Scope: Bitrix24 on-premise · Verified: tasks 26.800.0, main 26.1000.0
 - Сами команды обычно не проверяют права. Перед `run()` проверяй `TaskAccessService`/`TaskAccessController` инициатора; отдельные команды могут иметь собственную проверку.
 - Передавай инициатора явно: `userId` конфигурации. У агента/CLI нет авторизованного `$USER`; `CTasks::Add` без `USER_ID` подставляет пользователя 1.
 - Даты V2 — Unix timestamp (`deadlineTs`). В фоне не передавай строки формата сайта.
-- Изолируй V2 в одном классе доступа `/local`: команды используют `V2\Internal\…`, сущности/конфигурации меняются. Проверено на tasks 26.800.0; если `class_exists(AddTaskCommand::class)` ложно, используй `CTaskItem`.
+- Изолируй V2 в одном классе доступа `/local`: команды используют `V2\Internal\…`, сущности и конфигурации меняются. Если `class_exists(AddTaskCommand::class)` ложно, используй `CTaskItem`.
 - Комментарий новой карточки — сообщение чата задачи (`rules/details.md`, `bitrix24-im`).

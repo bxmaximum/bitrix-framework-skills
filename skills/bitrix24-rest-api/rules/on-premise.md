@@ -27,7 +27,10 @@
 ## Лимиты
 
 - `QUERY_LIMIT_EXCEEDED` относится к инфраструктуре облака; такого ограничителя частоты в ядре коробки нет.
-- `Bitrix\Rest\Engine\Access\LoadLimiter` выключен по умолчанию. Опции `rest`: `load_limiter_active=Y`, `load_limiter_second_limit` (420 секунд за 10 минут), `load_limiter_connection_name` (соединение кеша из `.settings.php/connections`, например Redis). Отказ: `OPERATION_TIME_LIMIT` (429).
+- Лимит суммарного времени выключен по умолчанию. Опции `rest`: `load_limiter_active=Y`, `load_limiter_second_limit` (420 секунд за 10 минут), `load_limiter_connection_name` (имя Redis-соединения из `.settings.php`). Классический REST отвечает `OPERATION_TIME_LIMIT` (429); REST 3.0 возвращает `BITRIX_REST_V3_EXCEPTION_RATELIMITEXCEPTION` (429) и `Retry-After` в коробке rest 26.1300.0.
+- **Since rest 26.1300** `LimiterChainFactory` подключает `Bitrix\Rest\V3\Limiter\LoadLimiter` к обоим транспортам. Старый статический `Bitrix\Rest\Engine\Access\LoadLimiter` удалён без алиаса. <!-- verify:negative -->
+- На rest 26.1200 и ниже сверяй лимитер в `rest/lib/engine/access/loadlimiter.php` и обработку отказов в своей версии транспорта. Для интеграции используй HTTP-коды и заголовки из `rules/limits-errors.md`. Класс лимитера не нужен клиенту.
+- **Since rest 26.1300** появился отдельный лимит одного SQL-запроса. Условия включения и формат ответа — `rules/limits-errors.md`. На старой версии сокращай выборку и время самих запросов.
 - Полное время запроса зависит от PHP/веб-сервера и включённых лимитеров. Сохраняй короткие вызовы для совместимости с облаком.
 
 ## Проверка

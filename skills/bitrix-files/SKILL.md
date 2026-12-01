@@ -5,16 +5,17 @@ description: 'Файлы Битрикс: b_file через CFile (SaveFile, Make
 
 # Файлы Битрикс
 
-Baseline: main 23.0+ · Verified: main 26.1000.0, ui 26.700.0
+Baseline: main 23.0+ · Verified: main 26.1100.0, ui 26.794.0, clouds 26.200.0
 
 Перед PHP-кодом прочитай `bitrix-framework`, если ещё не читал его в этой задаче. По таблице открой только нужный файл правил.
 
 | Задача | Читать |
 | --- | --- |
-| Сохранение, чтение, уменьшение, удаление; `b_file`, облака, замена содержимого с сохранением ID | `rules/storage.md` |
+| Сохранение, чтение, уменьшение, удаление, `b_file`, замена содержимого | `rules/storage.md` |
+| Облачные файлы и пагинация каталогов `ListFilesEx()` | `rules/cloud-storage.md` |
 | Загрузка в своё действие: проверки, MIME, старый `main.file.input` | `rules/uploads.md` |
 | Административное поле FileInput, временная загрузка и сохранение формы | `rules/file-input.md` |
-| Серверная часть `ui.uploader`: `UploaderController`, закрепление временных файлов | `rules/ui-uploader.md` |
+| Серверная часть `ui.uploader`, `UploaderController`, смена сигнатуры `FieldFileUploaderController::canUpload()`, закрепление файлов | `rules/ui-uploader.md` |
 | Выдача: `BFile`, приватные файлы, просмотрщик | `rules/delivery.md` |
 
 JS-виджеты `ui.uploader`, `ui.viewer`: `bitrix-ui`. Настройки загрузчика в `.settings.php`: `bitrix-settings`. Файловые поля: `bitrix-iblocks`, `bitrix-highloadblock`.

@@ -85,7 +85,9 @@ final class Service
 ## Scopes и встройки
 
 - `Bitrix\Rest\Engine\ScopeManager` собирает scopes из ключей карты, `restIntegration` и V3 `rest`, кеширует на 7 дней. После добавления scope вызывай `ScopeManager::cleanCache()`, например в установщике.
+- **Since rest 26.1200** у `Bitrix\Rest\AppTable` удалено ORM-поле `ACCESS`. Убери его из `select`/`filter` и замени геттер ORM-объекта. Для чтения используй `AppTable::getByClientId()` и ключ `ACCESS` в результате, для записи — `AppTable::setAccess()`. Эти методы подходят и для предыдущей версии. Сохраняй формат списка прав из `rest/lib/app.php`.
 - **Since rest 26.600** `placement.bind/unbind/get` доступны обычным пользователям при разрешённом доступе к приложению; `USER_ID` — только свой ID либо `0`. Наследник `Bitrix\Rest\Api\Placement` обязан сохранить `protected static function checkPermission(\CRestServer $server, ?string $permission = null)`, иначе фатальная ошибка. На старой версии выполняй регистрацию администратором.
+- **Since rest 26.1300** `placement.bind` ограничивает сериализованный JSON `OPTIONS` 2048 байтами. Для PHP-проверки используй `Bitrix\Rest\PlacementTable::validateOptionsLength($options)`. На старой версии сохрани компактный JSON для совместимости.
 - **Since rest 26.650** на облачном тарифе без возможности события локальных приложений и пользовательских вебхуков могут не отправляться, а авторизация отвечает `FEATURE_NOT_AVAILABLE_ON_CURRENT_PLAN` (403). Сообщи администратору; повтор не исправит тариф. На старой версии встречается `ACCESS_DENIED`.
 
 

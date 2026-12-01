@@ -72,7 +72,7 @@ $result = (new ContentReplacer())->replace($fileId, $newId, $currentReplacementI
 - Ошибки: `FILE_REPLACEMENT_INVALID`, `_CONFLICT`, `_LOCKED`, `_WRITE_FAILED`. Вызывай вне транзакции БД. `$owner` (`[a-zA-Z0-9_.-]{1,100}`) — метка сервиса, а не проверка доступа.
 - На старом ядре сохрани новый файл и обнови ID в сущности.
 
-## События и облака
+## События
 
 - События `main`: `OnFileSave` (`true` — сохранено внешним хранилищем), `OnAfterFileSave`, `OnMakeFileArray`, `OnGetFileSRC`, `OnBeforeResizeImage`, `OnAfterResizeImage`, `OnFileDelete`, `OnPhysicalFileDelete`.
-- Модуль `clouds` использует эти события: файлы по правилам контейнера идут в S3-совместимое хранилище (`HANDLER_ID`), `SRC` становится облачным URL, `MakeFileArray($id)` скачивает временную копию. Работа через API сохраняется; склейка `/upload/...` ломается.
+- Для облачных файлов читай [правила модуля `clouds`](cloud-storage.md).

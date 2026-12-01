@@ -1,6 +1,6 @@
 # Генераторы и команды ядра
 
-## Наличие и результат `make:*` (main 26.1000)
+## Наличие и результат `make:*` (main 26.1100)
 
 `<Vendor>\<Module>` — пространство имён из `-m vendor.module`. Пути: `/local/modules/vendor.module/lib/<хвост пространства имён>/`.
 
@@ -23,6 +23,7 @@
 - Параметры пространства имён (генераторы 26.800, кроме `make:tablet`, `make:component`, `make:module`): `-P/--prefix V2` → `…\V2\Public\Service\…`; `-C/--context Post` → `…\Public\Service\Post\…`; `--no-psr4` → пути в нижнем регистре.
 - У `make:tablet` прежние параметры: `--namespace='Vendor\Blog\Model'` (например, для структуры `Model`), `--root`, `--show` (только показать), `--no-psr4`.
 - Однословный ID модуля соответствует `Bitrix\X`, и генератор пишет в `/bitrix/modules/x/lib/`. Перенеси файл, если свой модуль находится в `/local/modules`.
+- `make:*` может перезаписать файл. Проверь путь перед запуском. У `make:component` и `make:tablet` есть `--show` для вывода без записи. Наличие модуля проверь отдельно.
 - Сгенерированный код — заготовка: у событий нет параметров, у обработчиков отсутствует `use` класса события, контроллерам нужна секция `controllers` модуля (`bitrix-controllers`).
 
 ## До main 25.900 (проверено на 25.100.500)
@@ -53,5 +54,7 @@ php bitrix/bitrix.php help main:cache:clear
 ```
 
 `--format=json` возвращает `{success, data, meta, error: {code, message}}`; ошибки идут в stderr, успех — stdout. Проверяй и код выхода, и `success`. До 26.900 этих команд нет: используй свой CLI с D7 API и обычным выводом Symfony Console.
+
+У `main:settings:<секция>-set` параметры определяют новую секцию целиком. Команда по умолчанию пишет её с `readonly`. `--no-readonly` разрешён только для секции без защиты. Проверь флаг через `Configuration::isReadonly()` и передай все настройки, которые нужно сохранить. [Команды ядра](https://github.com/bitrix-tools/framework-docs/blob/1c168fb/pages/framework/console-commands.md)
 
 `main:settings:crypto-get` и `main:settings:smtp-get` выводят значения секций, включая секреты: не направляй их в общие логи/CI. `main:sql` и `main:php-eval` выключены без `BX_LOCAL_CLI_ALLOW_UNSAFE_COMMANDS === true`; не включай их ради обычной диагностики. PHP выполняется с полными правами процесса, без изоляции; `exit`/фатальная ошибка могут оборвать JSON-ответ.

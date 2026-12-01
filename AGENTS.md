@@ -26,7 +26,7 @@
 | Данные | `bitrix-orm`, `bitrix-database`, `bitrix-postgresql`, `bitrix-caching`, `bitrix-storage`, `bitrix-sprint-migration` |
 | Утилиты | `bitrix-datetime`, `bitrix-localization`, `bitrix-http-client`, `bitrix-mail`, `bitrix-files`, `bitrix-performance` |
 | Фронтенд | `bitrix-components`, `bitrix-extensions`, `bitrix-ui`, `bitrix-vue`, `bitrix-pull`, `bitrix-cms-basics` |
-| Контентные модули | `bitrix-iblocks`, `bitrix-highloadblock`, `bitrix-landing`, `bitrix-seo`, `bitrix-search`, `bitrix-documentgenerator` |
+| Контентные модули | `bitrix-iblocks`, `bitrix-highloadblock`, `bitrix-landing`, `bitrix-visualeditor`, `bitrix-seo`, `bitrix-search`, `bitrix-documentgenerator` |
 | Магазин | `bitrix-catalog`, `bitrix-sale` |
 | Автоматизация, API | `bitrix-bizproc`, `bitrix-rest` |
 | Битрикс24 | `bitrix24-rest-api`, `bitrix24-ai-tools`, `bitrix24-crm`, `bitrix24-tasks`, `bitrix24-im`, `bitrix24-portal` |

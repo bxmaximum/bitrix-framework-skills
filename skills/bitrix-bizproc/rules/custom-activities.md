@@ -61,6 +61,7 @@ class CBPVendorApprove extends CBPActivity
 
 - Валидация дизайнера: `public static function ValidateProperties($arTestProperties = [], ?CBPWorkflowTemplateUser $user = null)`. Объединяй свои ошибки со списком из `parent::`.
 - Обрабатывай ошибки внутри `execute()`. **Since bizproc 26.1100** три исключения из `HandleFault` завершают процесс; на старом модуле ограничивай повторы самостоятельно.
+- Для обработки ошибок `BaseActivity` в новом конструкторе см. `rules/runtime-ops.md`.
 - При наследовании действия сохраняй видимость и сигнатуру родителя. **Since bizproc 26.1100** `CBPMailActivity::getPropertiesMap(array $documentType, array $context = []): array` — `public static`; переопределение как `protected` вызывает фатальную ошибку. На старом модуле сверяй его собственную сигнатуру.
 
 ## Зарезервированные члены: ошибка при загрузке класса

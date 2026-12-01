@@ -14,8 +14,9 @@ Baseline: main 23.0+ · Verified: sale 26.600.0, main 26.1000.0
 | Задача | Читать |
 | --- | --- |
 | Выбор уровня API, создание / изменение заказа, свойства | `rules/order.md` |
+| Повтор запроса оформления заказа с `Idempotency-Key` | `rules/idempotent-order.md` |
 | Корзина, Fuser, предварительный расчёт скидок | `rules/basket.md` |
-| Статусы, права, история, события | `rules/statuses-events.md` |
+| Статусы, права, история, события, контроллеры Sale и REST 3.0 | `rules/statuses-events.md` |
 | Оплаты, собственные обработчики платёжных систем, уведомления | `rules/payments.md` |
 | Службы доставки, отгрузки, резерв, списание | `rules/delivery-reservation.md` |
 | Правила корзины, купоны, применённые скидки | `rules/discounts.md` |

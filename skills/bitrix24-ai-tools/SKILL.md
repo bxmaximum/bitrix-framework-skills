@@ -1,15 +1,16 @@
 ---
 name: bitrix24-ai-tools
-description: 'Документация REST Битрикс24 через MCP b24-dev-mcp (bitrix-search, bitrix-method-details) и разработка в Alaio Vibecode (/v1/me, vibecodeconnector). Для проверки методов, MCP и приложений.'
+description: 'Документация REST Битрикс24 через MCP b24-dev-mcp (bitrix-search, bitrix-method-details), правила агента для записи в портал и разработка в Alaio Vibecode (/v1/me, vibecodeconnector).'
 ---
 
 # Инструменты ИИ для Битрикс24
 
-Scope: Bitrix24 cloud + on-premise · Verified: b24restdocs 2026-10-30, vibecodeconnector 26.900.0, main 26.1000.0
+Scope: Bitrix24 cloud + on-premise · Verified: b24restdocs d77806e; vibecodeconnector 26.900.0, main 26.1000.0 (Vibecode)
 
 | Задача | Открыть |
 | --- | --- |
 | Проверить метод/событие REST, подключить документацию MCP | `rules/mcp.md` |
+| Читать и менять данные портала от имени пользователя | `rules/rest-agent.md` |
 | Создать приложение в Alaio Vibecode, выбрать ключ, подключить коробку | `rules/vibecode.md` |
 
 ## Общие правила

@@ -93,6 +93,12 @@ Runtime.loadExtension('vendor.module.editor').then(({ Editor }) => {
 
 `Runtime.loadExtension(...ids)` возвращает Promise с объединёнными экспортами расширений (из их `namespace`), когда JS, CSS, фразы и настройки уже на странице.
 
+### Загрузка после обновления main до 26.1100
+
+- Удали `main.polyfill` и `main.polyfill.domrect` из `Extension::load()` и `rel`. Ядро убрало оба расширения без алиасов. На старом main оставляй зависимость, если её требует код для поддерживаемых проектом браузеров.
+- После ошибки `Runtime.loadExtension()` можно повторить вызов. С 26.1100 ядро убирает из своего кеша отклонённый Promise. На старом main проверь этот сценарий на установленной версии.
+- `Runtime.extractAssets(html)` возвращает `html`, `scripts`, `styles` и `registrations`. В `styles` есть `href` и `media`, а `registrations` содержит имена и пространства имён из блока `extension/registered`. Для вставки доверенного HTML с ресурсами используй `Runtime.html(node, html)`. Он сам обрабатывает регистрации. На старом main не полагайся на `registrations`.
+
 ## Проверка
 
 - [ ] Путь равен ID с заменой точек на `/`; расширения модуля имеют префикс `vendor.module.`.

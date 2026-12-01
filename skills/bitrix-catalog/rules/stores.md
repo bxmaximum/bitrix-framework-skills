@@ -21,3 +21,5 @@ $rows = StoreProductTable::getList([
 
 - **Since catalog 26.400** REST `catalog.storeproduct.list/get` и `catalog.document.element.list` применяют этот фильтр. Для недоступных складов поля документов `STORE_FROM`/`STORE_TO`/`AMOUNT`/`PURCHASING_PRICE` равны `null`; фильтрация и сортировка по ним запрещены. Интеграция не должна на них полагаться. Остатки не фильтруются для администраторов и в старом режиме: `AccessController::getCurrent()->isLegacyAccessMode()` (**Since catalog 26.400**; раньше: `!ModuleManager::isModuleInstalled('crm')`). Старый REST возвращает все склады: фильтруй в интеграции.
 
+Резерв заказа привязан к складу. Если удаление склада блокирует `SALE_STORE_HAS_ORDER_RESERVES`, обработай активные резервы через модель заказа. Условия и проверку версии см. в `bitrix-sale`.
+

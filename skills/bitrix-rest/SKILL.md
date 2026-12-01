@@ -5,16 +5,16 @@ description: 'Серверный REST своего PHP-модуля коробк
 
 # Серверный REST (`rest`)
 
-Baseline: main 23.0+ · Verified: rest 26.1100.0, main 26.1000.0
+Baseline: main 23.0+ · Verified: rest 26.1300.0, main 26.1100.0
 
 Перед PHP-кодом один раз прочитай `bitrix-framework`. Здесь публикуют методы своего модуля. Клиентские вызовы (вебхуки, OAuth, batch, лимиты, ошибки): `bitrix24-rest-api`.
 
 | Вариант | Регистрация | Открыть |
 | --- | --- | --- |
 | REST 3.0 (`/rest/api/…`, DTO, JSON) | секция `rest` в `.settings.php` модуля | `rules/v3.md` |
-| Идемпотентность V3, динамические перечисления, отложенный batch | атрибуты и очередь Messenger | `rules/v3-runtime.md` |
+| Идемпотентность, DTO и методы полей, отложенный batch | атрибуты, права и очередь Messenger | `rules/v3-runtime.md` |
 | Engine-контроллер, общий с AJAX | `.settings.php` → `controllers.restIntegration.enabled` | `rules/classic.md` |
-| Классическая карта методов, REST-события и встройки | событие `rest:OnRestServiceBuildDescription` | `rules/classic.md` |
+| Классическая карта методов, права приложений, REST-события и встройки | событие `rest:OnRestServiceBuildDescription` | `rules/classic.md` |
 
 Новые API публикуй через REST 3.0 (**Since rest 26.200\***); на старом модуле используй Engine + `restIntegration`. Классическая карта нужна для событий, встроек и явных имён методов.
 

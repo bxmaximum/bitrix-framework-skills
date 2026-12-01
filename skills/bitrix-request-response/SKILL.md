@@ -5,7 +5,7 @@ description: 'Используй для HTTP-ввода и ответов Бит
 
 # Приложение, контекст, запрос и ответ
 
-Baseline: main 23.0+ · Verified: main 26.1000.0
+Baseline: main 23.0+ · Verified: main 26.1100.0
 
 Перед PHP-кодом прочитай `bitrix-framework`, если ещё не читал его в этой задаче.
 В таблице выбери только нужный `rules/*.md`; пути относительны каталогу скилла.
@@ -15,6 +15,7 @@ Baseline: main 23.0+ · Verified: main 26.1000.0
 | `Application`, `Context`, сайт, язык, доступ к сессии | `rules/application-context.md` |
 | Строка запроса, форма, заголовки, cookies, файлы и тело JSON | `rules/request.md` |
 | `HttpResponse`, `Json`/`AjaxJson`, перенаправления, файлы, cookies, `Converter` | `rules/response.md` |
+| Условный GET, `ETag` / `If-None-Match`, ответ `304` | `rules/conditional-get.md` |
 | `Uri`, `UuidGenerator` | `rules/uri-uuid.md` |
 
 ## Обязательные правила

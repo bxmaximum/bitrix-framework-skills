@@ -47,6 +47,7 @@ $claims = JWT::decode($idToken, JWK::parseKeySet($jwks), ['RS256']); // ключ
 ## Настройки авторизации
 
 - 2FA модуля `security` по умолчанию выключена (`otp_enabled=N`); при задаче на усиление доступа включи и сделай обязательной для администраторов. В security 26.200 добавлен резервный канал e-mail, по умолчанию выключен (`otp_allow_email`). Не наследуй `Bitrix\Security\Mfa\Otp`: сигнатуры меняются между версиями.
+- При администрировании OTP через код проверь операцию `security_edit_user_otp`. Для резервного email проверь формат и условия его использования в целевой редакции. `Otp::getByUser($userId)` возвращает объект, `setEmail()` меняет его, `save()` записывает. `RecoveryCodesTable::regenerateCodes($userId)` заменяет все действующие резервные коды. Вызывай его только при явной ротации. [Документация 2FA](https://docs.1c-bitrix.ru/pages/security/two-factor-auth.html)
 - Проактивный фильтр, защита перенаправлений и фреймов (`X-Frame-Options: SAMEORIGIN`) находятся в `security`. Не отключай без причины.
 - Публичные формы: `CCaptcha`.
 

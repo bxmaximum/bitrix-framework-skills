@@ -1,5 +1,7 @@
 # Выполнение вызовов
 
+Для миграции `crm.item.*` и удалённых методов `crm.activity.mail.*` открой `rules/crm-migration.md`.
+
 ## Запрос и ответ
 
 - Отправляй `POST {base}{method}` с JSON и заголовками `Content-Type: application/json`, `Accept: application/json`, `User-Agent: {integration}/{version}`.
@@ -58,5 +60,5 @@ $response = $client->call('batch', ['halt' => 0, 'cmd' => $cmd]); // клиен�
 - `halt: 1` останавливает пакет на первой ошибке; `halt: 0` выполняет все команды.
 - HTTP 200 возможен и при ошибках команд. Читай `result.result`, `result.result_error`, `result.result_total`, `result.result_next`, `result.result_time` по ключам команд. `result_error` присутствует всегда; проверяй число записей, не само наличие.
 - Внутри batch запрещены вложенный `batch`, загрузка и скачивание файлов (`ERROR_BATCH_METHOD_NOT_ALLOWED`).
-- Batch экономит HTTP-запросы, но не время методов: каждый вложенный вызов учитывается в `OPERATION_TIME_LIMIT`; в облаке весь пакет должен уложиться в 60 секунд.
+- В облаке весь пакет должен уложиться в 60 секунд. Учёт времени метода `batch` и различия коробочных версий описаны в `rules/limits-errors.md`.
 - У batch REST 3.0 другой формат с `$ref`/`$refArray`: `rules/rest-v3.md`.

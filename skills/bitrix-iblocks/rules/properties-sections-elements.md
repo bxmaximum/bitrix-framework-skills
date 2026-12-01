@@ -20,6 +20,10 @@ $enumId = (new \CIBlockPropertyEnum())->Add([
 ]);
 ```
 
+Для изменения схемы свойств используй `CIBlockProperty` и `CIBlockPropertyEnum`. Для чтения метаданных используй `PropertyTable`. Значения свойств элемента меняй через скомпилированный ORM-класс или `CIBlockElement::SetPropertyValuesEx()`.
+
+После отдельного `SetPropertyValuesEx()` проверь фасет и кеш. Если изменилось свойство умного фильтра, вызови `Bitrix\Iblock\PropertyIndex\Manager::updateElementIndex($iblockId, $elementId)`. Для тегированного кеша вызови `CIBlock::clearIblockTagCache($iblockId)` после успешной записи. Обычный `CIBlockElement::Update()` уже обновляет фасет и сбрасывает тег.
+
 Пользовательские типы (`PROPERTY_TYPE` + `USER_TYPE`, константы `PropertyTable`):
 
 - `S` + `USER_TYPE_HTML` — HTML-редактор; `S` + `USER_TYPE_DATE` / `USER_TYPE_DATETIME` — дата.

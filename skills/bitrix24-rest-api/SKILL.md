@@ -5,9 +5,11 @@ description: 'Вызовы REST Битрикс24 из приложения ил�
 
 # REST Битрикс24: клиентские вызовы
 
-Baseline: Bitrix24 cloud; on-premise main 23.0+ · Verified: rest 26.1100.0 (main 26.1000.0), b24restdocs 2026-10-30
+Baseline: Bitrix24 cloud; on-premise main 23.0+ · Verified: rest 26.1300.0 (main 26.1100.0), b24restdocs d77806e
 
 Здесь вызывают REST. Серверная публикация методов своего PHP-модуля — `bitrix-rest`. Проверка документации MCP и Vibecode — `bitrix24-ai-tools`. Облачному клиенту PHP-канон не нужен; для PHP-кода внутри коробки один раз прочитай `bitrix-framework`.
+
+Если вызываешь REST от имени пользователя, прочитай правила записи и проверки результата в `bitrix24-ai-tools`.
 
 | Задача | Открыть |
 | --- | --- |
@@ -17,6 +19,7 @@ Baseline: Bitrix24 cloud; on-premise main 23.0+ · Verified: rest 26.1100.0 (mai
 | PHP-клиент внутри коробки на ядерном HttpClient | `rules/php-client.md` |
 | События, исходящий вебхук, офлайн-события, встройки | `rules/events-placements.md` |
 | REST 3.0 (`/rest/api/`), Idempotency-Key, OpenAPI | `rules/rest-v3.md` |
+| Переход на REST 3.0 в CRM, замена `crm.activity.mail.*` | `rules/crm-migration.md` |
 | Выбор b24phpsdk, b24jssdk, BX24.js, CRest | `rules/sdk.md` |
 | Особенности коробки | `rules/on-premise.md` |
 

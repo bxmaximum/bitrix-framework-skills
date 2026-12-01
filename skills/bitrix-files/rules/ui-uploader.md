@@ -76,3 +76,7 @@ $pending->makePersistent(); // иначе временные файлы и ст�
 - `Configuration` проверяет расширение либо MIME клиента, декодирует только изображения. Поэтому нужна проверка содержимого в `onUploadComplete()`.
 - Она обязательна для загрузок по подписанному URL (**Since ui 26.600**, `ui` → `uploader.settings`, см. `bitrix-settings`): байты обходят PHP, `canUpload()` видит только данные клиента.
 - Наследуй только `UploaderController`, а не `Uploader` / `Controller\FileUploader`: сигнатуры изменились в ui 26.600.
+
+## Загрузчик файлового поля (**Since main 26.1100**)
+
+У `Bitrix\Main\FileUploader\FieldFileUploaderController` новая сигнатура `canUpload(?UploadRequest $uploadRequest = null): CanUploadResult|bool`. Перед обновлением проверь переопределения именно этого метода у наследников. `UploadRequest` и `CanUploadResult` находятся в `Bitrix\UI\FileUploader`. Вызов без аргумента по-прежнему допустим. На старом main сохраняй сигнатуру установленного родителя. У общего `Bitrix\UI\FileUploader\UploaderController` остаётся `canUpload()`.

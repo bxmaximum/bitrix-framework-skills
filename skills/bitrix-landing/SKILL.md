@@ -5,7 +5,7 @@ description: 'Модуль landing (Сайты24): Site, Landing, Block, пуб�
 
 # Сайты Landing (`landing`)
 
-Baseline: main 23.0+ · Verified: landing 26.1600.0, main 26.1000.0
+Baseline: main 23.0+ · Verified: landing 26.2000.0, main 26.1100.0
 
 Перед PHP-кодом прочитай `bitrix-framework`, если ещё не читал его в этой задаче. По таблице открой только нужный файл правил.
 
@@ -13,7 +13,7 @@ Baseline: main 23.0+ · Verified: landing 26.1600.0, main 26.1000.0
 
 | Задача | Читать |
 | --- | --- |
-| Типы сайтов, страницы и блоки из PHP, собственные блоки, URL в содержимом | `rules/pages-blocks.md` |
+| Типы сайтов, страницы, собственные блоки, `ContentRenderer`, URL в содержимом | `rules/pages-blocks.md` |
 | Публикация, ссылки предпросмотра, корзина, события счётчиков / метаданных, права | `rules/publish-hooks.md` |
 | Репозиторные блоки REST, пакет PublicAction, файлы Диска, изображения | `rules/rest-security.md` |
 

@@ -5,7 +5,7 @@ description: 'Общие правила PHP на 1С-Битрикс и коро�
 
 # Канон Bitrix Framework
 
-Baseline: main 23.0+ · Verified: main 26.1000.0
+Baseline: main 23.0+ · Verified: main 26.1100.0
 
 1. Определи контур: CMS, коробка или облако. Для облачного REST — `bitrix24-rest-api`; PHP-ядра там нет.
 2. Перед PHP-кодом прочитай `bitrix/modules/main/classes/general/version.php` (`SM_VERSION`); для модульного API — `<module>/install/version.php`.

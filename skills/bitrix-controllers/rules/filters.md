@@ -4,7 +4,7 @@
 
 `Controller::getDefaultPreFilters()` возвращает `Authentication`, `HttpMethod([GET, POST])` и `Csrf`. `JsonController` добавляет `ContentType([JSON])`. При переопределении начинай с `parent::getDefaultPreFilters()`. От него зависят контроллеры REST v3.
 
-В main 26.1000.0 для POST ядро добавляет отсутствующий `Csrf`, если базовый `prefilters` содержит `HttpMethod`, разрешающий POST. Это происходит до обработки `+prefilters` и `-prefilters`. При замене набора фильтров для AJAX POST укажи `Csrf` явно.
+В main 26.1000.0 для POST ядро добавляет отсутствующий `Csrf`, если базовый `prefilters` содержит `HttpMethod`, разрешающий POST. С main 26.1100 ядро учитывает и `+filters` на этой проверке. Проверка предшествует удалению и добавлению фильтров. При замене набора фильтров для AJAX POST укажи `Csrf` явно.
 
 Встроенные `Bitrix\Main\Engine\ActionFilter\*`:
 
@@ -50,6 +50,11 @@ public function configureActions(): array
 ```
 
 Ключи `prefilters` / `postfilters` заменяют стандартный набор, `+…` добавляет, `-…` удаляет по FQCN. У настроенного здесь действия не должно быть атрибутов фильтров.
+
+## Общий набор (**Since main 26.1100**)
+
+- `filters` (`#[Rule\Filter([...])]`) заменяет и `prefilters`, и `postfilters`. Чтобы сохранить стандартные проверки, используй `+filters` (`EnableFilter`). `DisableFilter` соответствует `-filters`.
+- После проверки `Csrf` порядок такой: `-filters`, `-prefilters` / `-postfilters`, `+prefilters` / `+postfilters`, `+filters`. Передавай классы при удалении, объекты при добавлении. Для кеша читай [CacheResponse](cache-response.md). На старом main настраивай фазы раздельно.
 
 ## `#[ActionAccess]` (**Since main 26.600\***)
 

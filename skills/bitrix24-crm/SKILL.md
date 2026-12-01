@@ -1,6 +1,6 @@
 ---
 name: bitrix24-crm
-description: 'CRM в PHP коробки Битрикс24: Service\Container, Factory, Item, операции, смарт-процессы, права и события. Для серверной работы со сделками, клиентами и воронками в /local.'
+description: 'Серверный PHP CRM в коробке Битрикс24: сделки, смена стадии, события, смарт-процессы и права. Service\Container, Factory, Item и операции в /local.'
 ---
 
 # CRM Битрикс24: серверный PHP
