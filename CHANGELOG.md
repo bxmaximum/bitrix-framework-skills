@@ -2,6 +2,17 @@
 
 Скиллы обновляются раз в месяц. Версия релиза — год и месяц.
 
+## Unreleased
+
+### Плагины
+
+- Упаковка репозитория в плагин `bitrix-framework-skills` для Codex (`.codex-plugin/plugin.json`, `.agents/plugins/marketplace.json`), Claude Code (`.claude-plugin/plugin.json`, `.claude-plugin/marketplace.json`), Antigravity (`.antigravity-plugin/plugin.json`), Cursor / Grok Build (`.cursor-plugin/plugin.json`, `.cursor-plugin/marketplace.json`) и открытого стандарта Agent Plugins 1.0 (`plugin.json`).
+
+### Новые скиллы
+
+- **bitrix-env:** установка и настройка BitrixEnv 9 на EL 9 (`bitrix-env-9.sh`, пул, выбор версий PHP и Percona, `bvat`, firewalld, Nginx `site_settings`, Let's Encrypt, защита служебных файлов и ключей, опциональные Basic Auth и Redis, cron-агенты, развилка для локальной Windows/macOS).
+- **bitrix-env-docker:** развёртывание на `bitrix-tools/env-docker` (Linux, macOS, Windows/WSL2, выбор версий PHP и БД в `php`/`cron`, порты `8588/8589` локально и `80/443` на сервере, SSL через `lego` webroot, `block.conf`, опциональные Basic Auth и Redis, `BX_TEMPORARY_FILES_DIRECTORY` и `cron`).
+
 ## 2026-12
 
 Срез от 2 декабря. Проверено на БУС и коробке Битрикс24 с **main 26.1100.0**, `rest 26.1300.0`, `sale 26.800.0` и `visualeditor 26.200.0`. Документация сверена по [Framework Docs `1c168fb`](https://github.com/bitrix-tools/framework-docs/commit/1c168fb6f5713b8ca0e46f61215d9aaea1e34e9d) и [REST Docs `d77806e`](https://github.com/bitrix24/b24restdocs/commit/d77806eed523316b7102ce754baba529a748da6c).

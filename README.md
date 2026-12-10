@@ -1,6 +1,6 @@
 # Bitrix Framework Skills: скиллы для ИИ-агентов на 1С-Битрикс D7 и Битрикс24
 
-Скиллы для Claude Code, Cursor и Codex помогают писать и проверять код на 1С-Битрикс D7. В наборе 51 скилл по ORM, контроллерам, кешу, инфоблокам, «Ретуши», интернет-магазину и Битрикс24. Пак ставится одной командой.
+Скиллы для Claude Code, Codex, Antigravity и Cursor (теперь Grok Build) помогают писать и проверять код на 1С-Битрикс D7. В наборе 53 скилла по ORM, контроллерам, кешу, инфоблокам, «Ретуши», интернет-магазину, Битрикс24 и серверному окружению (BitrixEnv 9 и Docker). Ставится как скиллы через `npx skills` или как плагин.
 
 ## Зачем: нейросеть пишет на Битриксе по-старому
 
@@ -8,7 +8,9 @@
 
 Это не официальная документация Битрикса, а правила, как писать код в `/local/`. Документация по продукту — на [docs.1c-bitrix.ru](https://docs.1c-bitrix.ru/) («1С-Битрикс: Управление сайтом») и [apidocs.bitrix24.ru](https://apidocs.bitrix24.ru/) (REST Битрикс24).
 
-## Установка в Claude Code, Cursor и Codex
+## Установка в Claude Code, Codex, Antigravity и Cursor (Grok Build)
+
+### Через `npx skills` (в проект)
 
 ```bash
 npx skills add bxmaximum/bitrix-framework-skills --skill '*'
@@ -16,9 +18,49 @@ npx skills add bxmaximum/bitrix-framework-skills --skill '*'
 
 Запустите в корне проекта. CLI [skills](https://www.npmjs.com/package/skills) спросит, в какие агенты ставить. Скиллы попадут в `.agents/skills/` (для Claude Code — ещё и в `.claude/skills/`).
 
+### Как плагин
+
+Репозиторий упакован как плагин для Codex (`.codex-plugin/` + `.agents/plugins/marketplace.json`), Claude Code (`.claude-plugin/`), Antigravity (`.antigravity-plugin/`) и Cursor / Grok Build (`.cursor-plugin/`). В корне также лежит общий манифест [Agent Plugins 1.0](https://agent-plugins.org/) (`plugin.json`). Плагин подключает все 53 скилла без глобальных правил, поэтому не мешает в проектах не на Битриксе.
+
+**Claude Code** (внутри сессии, Claude Code 2.1.275+):
+
+```txt
+/plugin install bitrix-framework-skills --marketplace bxmaximum/bitrix-framework-skills
+```
+
+Или через CLI в два шага:
+
+```bash
+claude plugin marketplace add bxmaximum/bitrix-framework-skills
+claude plugin install bitrix-framework-skills@bitrix-framework-skills
+```
+
+**Codex:**
+
+```bash
+codex plugin marketplace add bxmaximum/bitrix-framework-skills
+codex plugin add bitrix-framework-skills@bitrix-framework-skills
+```
+
+**Antigravity:**
+
+```bash
+agy plugin install https://github.com/bxmaximum/bitrix-framework-skills
+```
+
+Без `agy` можно склонировать репозиторий в `~/.gemini/config/plugins/bitrix-framework-skills` (глобально) или в `.agents/plugins/bitrix-framework-skills` (для одного проекта).
+
+**Cursor (Grok Build):**
+
+```bash
+agent plugin marketplace add https://github.com/bxmaximum/bitrix-framework-skills
+```
+
+После этого установите `bitrix-framework-skills` через `/plugin` в CLI или в Settings → Plugins редактора. Локальный вариант: склонировать репозиторий в `~/.cursor/plugins/local/bitrix-framework-skills` и перезагрузить окно.
+
 ### Другие способы
 
-Без вопросов, сразу в нужные агенты (Cursor, Codex и другие читают общую папку `.agents/skills/`):
+Без вопросов, сразу в нужные агенты (Codex, Antigravity, Cursor (Grok Build) и другие читают общую папку `.agents/skills/`):
 
 ```bash
 npx skills add bxmaximum/bitrix-framework-skills --skill '*' -a claude-code cursor -y
@@ -51,7 +93,7 @@ npx skills update
 
 Общие правила — `/local/`, D7, границы DI, безопасность, политика версий — лежат в скилле `bitrix-framework`. При установке всего набора он включён; при выборочной установке его нужно указать. Профильные PHP-скиллы просят прочитать канон один раз перед кодом, поэтому отдельный системный промпт не обязателен.
 
-[AGENTS.md](AGENTS.md) — короткая инструкция: язык ответов, порядок работы и индекс скиллов. Индекс нужен агентам, которые не показывают модели список установленных скиллов. Файл можно скопировать в корень проекта или подключить как rule в Cursor. Claude Code читает `CLAUDE.md`, поэтому рядом положите `CLAUDE.md` с одной строкой `@AGENTS.md`, как [в этом репозитории](CLAUDE.md).
+[AGENTS.md](AGENTS.md) — короткая инструкция: язык ответов, порядок работы и индекс скиллов. Индекс нужен агентам, которые не показывают модели список установленных скиллов. Файл можно скопировать в корень проекта (его читают Codex, Antigravity и Cursor (Grok Build)) или подключить как rule. Claude Code читает `CLAUDE.md`, поэтому рядом положите `CLAUDE.md` с одной строкой `@AGENTS.md`, как [в этом репозитории](CLAUDE.md).
 
 ### Другие агенты
 
@@ -157,6 +199,8 @@ $news = ElementNewsTable::query()
 | Интернет-магазин, заказы, оплата | `bitrix-sale` |
 | Бизнес-процессы | `bitrix-bizproc` |
 | Свои REST-методы модуля, REST 3.0 | `bitrix-rest` |
+| Сервер BitrixEnv 9 (CentOS Stream 9 / AlmaLinux / Rocky 9, Nginx, SSL, Basic Auth, Redis, cron) | `bitrix-env` |
+| Официальный Docker (`bitrix-tools/env-docker`, Compose, lego SSL, Redis, cron) | `bitrix-env-docker` |
 
 Битрикс24:
 
@@ -177,7 +221,7 @@ $news = ElementNewsTable::query()
 claude mcp add --transport http b24-dev-mcp https://mcp-dev.bitrix24.com/mcp
 ```
 
-Настройка для Cursor, Codex и других клиентов — в скилле `bitrix24-ai-tools`.
+Настройка для Codex, Antigravity, Cursor (Grok Build) и других клиентов — в скилле `bitrix24-ai-tools`.
 
 ## Как проверяются скиллы
 
@@ -187,7 +231,7 @@ claude mcp add --transport http b24-dev-mcp https://mcp-dev.bitrix24.com/mcp
 
 ## Какая нейросеть лучше пишет код на 1С-Битрикс
 
-[Bitrix AI Challenge](https://bxmax.ru/bitrix-ai/challenge) — бенчмарк BXMax. Связки «приложение + модель + скиллы» (Claude Code, Codex, Cursor и другие) делают один и тот же реальный заказ веб-студии на живом стенде 1С-Битрикс: лендинг с онлайн-записью, инфоблоками и модулем записи. Результат оценивают модель-ревьювер и автор по одной рубрике.
+[Bitrix AI Challenge](https://bxmax.ru/bitrix-ai/challenge) — бенчмарк BXMax. Связки «приложение + модель + скиллы» (Claude Code, Codex, Antigravity, Cursor (Grok Build) и другие) делают один и тот же реальный заказ веб-студии на живом стенде 1С-Битрикс: лендинг с онлайн-записью, инфоблоками и модулем записи. Результат оценивают модель-ревьювер и автор по одной рубрике.
 
 Все участники получают на стенде одни и те же скиллы из этого репозитория, коммит записан в `run.yaml` каждого прогона: с октября 2026 — релиз 2026-10.
 

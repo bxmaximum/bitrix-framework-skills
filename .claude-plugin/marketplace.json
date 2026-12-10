@@ -1,0 +1,19 @@
+{
+  "name": "bitrix-framework-skills",
+  "owner": {
+    "name": "BXMax",
+    "url": "https://bxmax.ru"
+  },
+  "metadata": {
+    "description": "Скиллы BXMax для разработки на 1С-Битрикс D7 и Битрикс24."
+  },
+  "plugins": [
+    {
+      "name": "bitrix-framework-skills",
+      "source": "./",
+      "description": "Скиллы для разработки на 1С-Битрикс D7 и Битрикс24: ORM, контроллеры, кеш, инфоблоки, «Ретушь», магазин, Битрикс24, BitrixEnv 9 и Docker.",
+      "version": "2026.12.0",
+      "category": "development"
+    }
+  ]
+}

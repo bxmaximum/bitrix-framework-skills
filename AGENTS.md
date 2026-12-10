@@ -29,4 +29,5 @@
 | Контентные модули | `bitrix-iblocks`, `bitrix-highloadblock`, `bitrix-landing`, `bitrix-visualeditor`, `bitrix-seo`, `bitrix-search`, `bitrix-documentgenerator` |
 | Магазин | `bitrix-catalog`, `bitrix-sale` |
 | Автоматизация, API | `bitrix-bizproc`, `bitrix-rest` |
+| Инфраструктура, деплой | `bitrix-env`, `bitrix-env-docker` |
 | Битрикс24 | `bitrix24-rest-api`, `bitrix24-ai-tools`, `bitrix24-crm`, `bitrix24-tasks`, `bitrix24-im`, `bitrix24-portal` |

@@ -1,0 +1,40 @@
+{
+  "name": "bitrix-framework-skills",
+  "version": "2026.12.0",
+  "description": "Скиллы для разработки на 1С-Битрикс D7 и Битрикс24: ORM, контроллеры, кеш, инфоблоки, «Ретушь», магазин, Битрикс24, BitrixEnv 9 и Docker.",
+  "author": {
+    "name": "BXMax",
+    "url": "https://bxmax.ru"
+  },
+  "homepage": "https://bxmax.ru",
+  "repository": "https://github.com/bxmaximum/bitrix-framework-skills",
+  "license": "MIT",
+  "keywords": [
+    "1c-bitrix",
+    "bitrix",
+    "bitrix-framework",
+    "bitrix24",
+    "d7",
+    "php",
+    "orm",
+    "bxmax",
+    "skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Bitrix Framework Skills",
+    "shortDescription": "Скиллы 1С-Битрикс D7 и Б24",
+    "longDescription": "Скиллы для разработки на 1С-Битрикс D7 и Битрикс24: ORM, контроллеры, кеш, безопасность, инфоблоки, «Ретушь», интернет-магазин, Битрикс24, BitrixEnv 9 и Docker. Проект сообщества BXMax.",
+    "developerName": "BXMax",
+    "category": "Developer Tools",
+    "capabilities": [
+      "Read"
+    ],
+    "websiteURL": "https://bxmax.ru",
+    "defaultPrompt": [
+      "Проверь мой код в /local на соответствие канону Bitrix D7, CSRF и тегированному кешу.",
+      "Напиши D7-контроллер и ORM-сущность в модуле в /local/modules.",
+      "Подбери D7 API для выборки элементов инфоблока со свойствами и кешем."
+    ]
+  }
+}
