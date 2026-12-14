@@ -13,7 +13,7 @@
 | `Agent()` | Агенты | `saveAgent`, `deleteAgentIfExists($moduleId, $name)` |
 | `Option()` | Опции модулей | `saveOption(['MODULE_ID', 'NAME', 'VALUE', 'SITE_ID'])`, `deleteOptions($filter)` |
 | `Event()` | Почтовые типы / шаблоны, SMS (`bitrix-mail`) | `saveEventType($eventName, $fields)` (LID — язык, не сайт), `saveEventMessage($eventName, $fields)`, `saveEventSmsTemplate` |
-| `Site()` | Чтение сайтов, шаблоны сайта | `getSites`, `getDefaultSiteIdIfExists`, `setSiteTemplates($siteId, $templates)` |
+| `Site()` | Чтение сайтов, привязка шаблонов | `getSites`, `getDefaultSiteIdIfExists`, `getSiteTemplates($siteId)`, `setSiteTemplates($siteId, $templates)` |
 | `Lang()` / `Culture()` | Языки, культуры | `saveLang(['LID', …])`, `saveCulture(['CODE', …])` |
 | `Form()` / `Forum()` / `Blog()` / `Vote()` / `Subscribe()` | Соответствующие модули | Свои `save*` |
 | `OrderProperties()` / `SaleDiscount()` / `DeliveryService()` | `sale` | `save*` |
@@ -23,11 +23,21 @@
 
 Особенности:
 
-- `Site()` не создаёт / меняет сайты. Языки — `Lang()->saveLang()`, культуры — `Culture()->saveCulture()`.
+- `Site()` не создаёт и не меняет параметры сайта (только читает сайты и обновляет привязки шаблонов). Для языков используй `Lang()->saveLang()`, для культур — `Culture()->saveCulture()`.
 - `deleteOptions(['MODULE_ID' => 'x'])` без NAME удаляет **все** опции модуля.
-- В проверенном sprint.migration 5.16.1 `saveEventMessage()` требует LID и ищет по имени события + SUBJECT + LID: новая тема создаёт второй шаблон. Для смены темы найди по старой: `getEventMessage(['EVENT_NAME' => $name, 'SUBJECT' => $oldSubject, 'LID' => $siteIds])`, затем `updateEventMessageById($row['ID'], $fields)`.
+- В проверенных sprint.migration 5.16.1 и 6.0.5 `saveEventMessage()` требует LID и ищет по имени события + SUBJECT + LID: новая тема создаёт второй шаблон. Для смены темы найди по старой: `getEventMessage(['EVENT_NAME' => $name, 'SUBJECT' => $oldSubject, 'LID' => $siteIds])`, затем `updateEventMessageById($row['ID'], $fields)`.
 
 Правила инфоблоков / HL: `bitrix-iblocks`, `bitrix-highloadblock`.
+
+## Привязка шаблона сайта
+
+**`setSiteTemplates()` заменяет весь список привязок сайта.** В sprint.migration 6.0.5 помощник заново назначает `SORT` со 150 в порядке массива. Для безусловной привязки явно передай `'CONDITION' => ''`. Если пуст `TEMPLATE` либо ключ `CONDITION` отсутствует или равен `null`, помощник пропустит запись (если условие не задано через специальный ключ вроде `IN_DIR`).
+
+1. Проверь ID сайта и наличие файлов шаблона на целевом стенде. Прочитай `$this->getHelperManager()->Site()->getSiteTemplates($siteId)`.
+2. Сопоставь нужную привязку по её назначению и условию. Не подменяй шаблон по умолчанию ради одной страницы. Если нужная привязка уже есть, пропусти запись. При неоднозначности останови миграцию с ошибкой.
+3. При вызове `setSiteTemplates()` передай полный список, сохрани условия и порядок остальных записей. Проверь результат и перечитай привязки.
+
+Если меняешь шаблон у существующей привязки и нужно сохранить `SORT` и ID строк, найди запись по сайту и условию в текущей БД. Обнови только её поле `TEMPLATE` через `\Bitrix\Main\SiteTemplateTable::update()` и проверь `isSuccess()`.
 
 ## Имена методов
 
@@ -49,7 +59,8 @@
 ## Свои помощники
 
 ```php
-\Sprint\Migration\HelperManager::getInstance()->registerHelper('Shop', \Vendor\Shop\Migration\ShopHelper::class);
+$helper = $this->getHelperManager();
+$helper->registerHelper('Shop', \Vendor\Shop\Migration\ShopHelper::class);
 // class ShopHelper extends \Sprint\Migration\Helper; затем $helper->Shop()->…
 ```
 

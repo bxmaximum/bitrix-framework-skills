@@ -79,7 +79,7 @@ npx skills add bxmaximum/bitrix-framework-skills --skill bitrix-framework bitrix
 npx skills add bxmaximum/bitrix-framework-skills --list   # список без установки
 ```
 
-При выборочной установке PHP-скиллов добавляйте `bitrix-framework`: он содержит общие правила и политику версий. Клиентский облачный REST можно установить отдельно как `bitrix24-rest-api`.
+При выборочной установке PHP-скиллов добавляйте `bitrix-framework`. Он содержит общие правила и политику версий. Для лендинга или интеграции вёрстки в БУС добавьте `bitrix-cms-basics`, для конструктора Сайты24 — `bitrix-landing`. Клиентский облачный REST можно установить отдельно как `bitrix24-rest-api`.
 
 Обновление:
 
@@ -187,10 +187,10 @@ $news = ElementNewsTable::query()
 | UI kit (popup, sidepanel, grid, формы) | `bitrix-ui` |
 | BitrixVue 3 | `bitrix-vue` |
 | Pull-сервер, real-time | `bitrix-pull` |
-| CMS: сайты, шаблоны, меню, пагинация, пользовательские поля | `bitrix-cms-basics` |
+| Сайты БУС, лендинги, интеграция вёрстки, шаблоны сайта, меню, пагинация, пользовательские поля | `bitrix-cms-basics` |
 | Инфоблоки, свойства, SEO-шаблоны | `bitrix-iblocks` |
 | Highload-блоки | `bitrix-highloadblock` |
-| Landing, конструктор страниц | `bitrix-landing` |
+| Конструктор Сайты24 и API модуля `landing` | `bitrix-landing` |
 | «Ретушь» (VisualEditor), адаптер HTML и конфликт сохранения | `bitrix-visualeditor` |
 | sitemap.xml, robots.txt, вебмастера | `bitrix-seo` |
 | Модуль поиска, индексация | `bitrix-search` |
